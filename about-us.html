@@ -138,16 +138,16 @@ header.sc{background:#0a0a0a!important;border-bottom:1px solid #ffffff14!importa
 
 
 
-<script>document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>location.href='contact-us.html')</script><script>document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>location.href=b.dataset.h)</script><script>(()=>{const x=document.getElementById('xr'),r=document.getElementById('ray'),l=document.getElementById('ln');
-let t0,hold=0,mouse=null;
-const show=(a,b,line)=>{r.style.clipPath=`inset(${a}% 0 ${100-b}% 0)`;l.style.top=line+'%';l.style.opacity=line>0&&line<100?1:0};
-const at=e=>{const q=x.getBoundingClientRect();mouse=(e.clientY-q.top)/q.height*100;hold=performance.now()+2500};
+<script>document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>location.href='contact-us.html')</script><script>document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>location.href=b.dataset.h)</script><script>(()=>{const x=document.getElementById("xr"),r=document.getElementById("ray"),l=document.getElementById("ln");
+let t0,last=null,hold=0,mouse=null,phase=1.5708,dir=1;
+const show=(a,b,line)=>{r.style.clipPath=`inset(${a}% 0 ${100-b}% 0)`;l.style.top=line+"%";l.style.opacity=line>0&&line<100?1:0};
+const at=e=>{const q=x.getBoundingClientRect();mouse=Math.max(0,Math.min(100,(e.clientY-q.top)/q.height*100));const c=Math.max(12,Math.min(88,mouse));phase=Math.asin((c-50)/38);hold=performance.now()+2500};
 x.onpointermove=x.onpointerdown=at;
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){show(0,55,55);x.addEventListener('pointermove',()=>show(mouse-18,mouse+18,mouse));return}
-(function run(t){t0??=t;const s=(t-t0-600)/2800;
-if(mouse!==null)show(Math.max(0,mouse-18),Math.min(100,mouse+18),mouse);
-else if(s<1){const p=Math.max(0,s)*100;show(0,p,p)}
-else{const p=50+38*Math.sin((s-1)*1.6+1.5708);show(Math.max(0,p-18),Math.min(100,p+18),p)}
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){show(0,55,55);x.addEventListener("pointermove",()=>show(mouse-18,mouse+18,mouse));return}
+(function run(t){t0??=t;const dt=last?(t-last)/1000:0;last=t;const s=(t-t0-600)/2800;
+if(t<hold){show(Math.max(0,mouse-18),Math.min(100,mouse+18),mouse)}
+else if(mouse===null&&s<1){const p=Math.max(0,s)*100;show(0,p,p);const c=Math.max(12,Math.min(88,p));phase=Math.asin((c-50)/38)}
+else{phase+=dt*1.6*dir;const p=50+38*Math.sin(phase);show(Math.max(0,p-18),Math.min(100,p+18),p)}
 requestAnimationFrame(run)})(performance.now())})()</script>
 <script>
 (()=>{
