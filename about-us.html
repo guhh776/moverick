@@ -145,7 +145,7 @@ const at=e=>{const q=x.getBoundingClientRect();mouse=(e.clientY-q.top)/q.height*
 x.onpointermove=x.onpointerdown=at;
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){show(0,55,55);x.addEventListener('pointermove',()=>show(mouse-18,mouse+18,mouse));return}
 (function run(t){t0??=t;const s=(t-t0-600)/2800;
-if(t<hold)show(Math.max(0,mouse-18),Math.min(100,mouse+18),mouse);
+if(mouse!==null)show(Math.max(0,mouse-18),Math.min(100,mouse+18),mouse);
 else if(s<1){const p=Math.max(0,s)*100;show(0,p,p)}
 else{const p=50+38*Math.sin((s-1)*1.6+1.5708);show(Math.max(0,p-18),Math.min(100,p+18),p)}
 requestAnimationFrame(run)})(performance.now())})()</script>
