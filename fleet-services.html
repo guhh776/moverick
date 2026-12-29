@@ -111,7 +111,14 @@ nav a.nl:hover,nav a.nl.on{background-size:100% 3px}
 /* Transparent header at top, solid black on scroll */
 header{background:transparent!important;border-bottom-color:transparent!important;transition:background .35s ease,border-color .35s ease}
 header.sc{background:#0a0a0a!important;border-bottom:1px solid #ffffff14!important}
+
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .18s ease both}
+::view-transition-new(root){animation:vtIn .22s ease both}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0}}
 </style>
+<link rel="prefetch" href="index.html"><link rel="prefetch" href="about-us.html"><link rel="prefetch" href="contact-us.html">
 </head>
 <body>
 <header>
