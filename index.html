@@ -297,7 +297,7 @@ body.loaded .rig img.go { animation: truckGo 1.3s cubic-bezier(.2, .7, .25, 1) b
     <a class="nl on" href="index.html">Home</a>
     <a class="nl" href="fleet-services.html">Fleet Services</a>
     <a class="nl" href="about-us.html">About Us</a>
-    <a class="nl" href="contact-us.html">Contact Us</a>
+    <a class="nl" href="contact-us.html">Contact</a>
   </nav>
 </header>
 
@@ -385,7 +385,7 @@ body.loaded .rig img.go { animation: truckGo 1.3s cubic-bezier(.2, .7, .25, 1) b
         <a class="nl on" href="index.html">Home</a>
         <a class="nl" href="fleet-services.html">Fleet Services</a>
         <a class="nl" href="about-us.html">About Us</a>
-        <a class="nl" href="contact-us.html">Contact Us</a>
+        <a class="nl" href="contact-us.html">Contact</a>
       </nav>
     </div>
     <div>
@@ -419,14 +419,14 @@ body.loaded .rig img.go { animation: truckGo 1.3s cubic-bezier(.2, .7, .25, 1) b
   // Populate services carousel
   const tr = $('#tr');
   const services = [
-    ['Diesel engine repair', 'Fault codes, injectors, turbos, cooling and oil leaks', 'engine close-up'],
-    ['Brake system repair', 'Pads, drums, chambers, slack adjusters and air leaks', 'wheel end and brakes'],
-    ['Transmission services', 'Clutches, automated manuals and driveline components', 'transmission on a jack'],
-    ['Electrical diagnostics', 'Charging, wiring, lighting, sensors and dash warnings', 'technician with a laptop'],
-    ['Preventive maintenance', 'Oil, filters, lubrication and inspection on a schedule', 'service bay work'],
-    ['Fleet maintenance', 'Recurring care for every tractor and trailer you run', 'row of fleet trucks']
+    ['Diesel engine repair', 'Fault codes, injectors, turbos, cooling and oil leaks', 'engine close-up', 'assets/svc-engine.jpg'],
+    ['Brake system repair', 'Pads, drums, chambers, slack adjusters and air leaks', 'wheel end and brakes', 'assets/svc-brakes.jpg'],
+    ['Transmission services', 'Clutches, automated manuals and driveline components', 'transmission on a jack', 'assets/svc-transmission.jpg'],
+    ['Electrical diagnostics', 'Charging, wiring, lighting, sensors and dash warnings', 'technician with a laptop', 'assets/svc-electrical.jpg'],
+    ['Preventive maintenance', 'Oil, filters, lubrication and inspection on a schedule', 'service bay work', 'assets/svc-pm.jpg'],
+    ['Fleet maintenance', 'Recurring care for every tractor and trailer you run', 'row of fleet trucks', 'assets/svc-fleet.jpg']
   ];
-  tr.innerHTML = services.map((s) => `<article><div class="ph" data-l="Photo: ${s[2]}"></div><div class="t"><h3>${s[0]}</h3><p>${s[1]}</p></div></article>`).join('');
+  tr.innerHTML = services.map((s) => `<article><div class="ph" data-l="Photo: ${s[2]}" data-src="${s[3]}"></div><div class="t"><h3>${s[0]}</h3><p>${s[1]}</p></div></article>`).join('');
   [...tr.children].forEach((a) => {
     const c = a.cloneNode(true);
     c.setAttribute('aria-hidden', 'true');
