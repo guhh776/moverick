@@ -104,10 +104,36 @@ const still=()=>{v.hidden=true;s.hidden=false;if(!calm)s.className='go'};
 if(apple||calm||!v.canPlayType('video/webm; codecs="vp9"'))return still();
 v.muted=true;v.defaultPlaybackRate=v.playbackRate=1.8;v.onerror=still;v.play().catch(still)})();
 </script>
-<style>header .brand{font-size:2.1rem}header .brand img{height:58px}header .brand small{font-size:.74rem!important}header nav button{font-size:1.15rem!important}</style><style>.intro p{font:600 clamp(1.5rem,2.6vw,2.1rem)/1.25 'Barlow Condensed','Arial Narrow',sans-serif!important;border-left:6px solid var(--o);padding:18px 0 18px 22px;margin-top:24px;background:linear-gradient(90deg,#f16a2118,transparent)}.intro p em{font-style:normal;color:var(--o)}</style><style>@media(min-width:900px){.ftg{display:grid!important;grid-template-columns:minmax(0,340px) auto auto minmax(150px,220px) auto!important;justify-content:space-between!important;align-items:start;column-gap:32px!important}.ftg>div{position:static!important;min-width:0;margin:0!important}.ftg .soc{flex-wrap:nowrap}}</style>
+<style>header .brand{font-size:2.1rem}header .brand img{height:58px}header .brand small{font-size:.74rem!important}header nav button{font-size:1.15rem!important}</style><style>.intro p{font:600 clamp(1.5rem,2.6vw,2.1rem)/1.25 'Barlow Condensed','Arial Narrow',sans-serif!important;border-left:6px solid var(--o);padding:18px 0 18px 22px;margin-top:24px;background:linear-gradient(90deg,#f16a2118,transparent)}.intro p em{font-style:normal;color:var(--o)}</style><style>@media(min-width:900px){.ftg{display:grid!important;grid-template-columns:minmax(0,340px) auto auto minmax(150px,220px) auto!important;justify-content:space-between!important;align-items:start;column-gap:32px!important}.ftg>div{position:static!important;min-width:0;margin:0!important}.ftg .soc{flex-wrap:nowrap}}
+/* Global animations pack */
+#spbar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--o,#f16a21);z-index:999;box-shadow:0 0 10px var(--o,#f16a21);transition:width .08s linear;pointer-events:none}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-120%;width:70%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);transform:skewX(-20deg);transition:left .55s ease;pointer-events:none}
+.btn:hover::after{left:140%}
+.btn:hover{transform:translateY(-2px)}
+.cards article,.stats div,.how li{transition:transform .3s ease,box-shadow .3s ease}
+.cards article:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(0,0,0,.12)}
+.stats div:hover{transform:translateY(-4px)}
+@media(prefers-reduced-motion:reduce){#spbar{display:none}}
+</style>
 
 
 
 
 <script>document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>location.href='contact-us.html')</script>
-<script>document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>location.href=b.dataset.h)</script></body></html>
+<script>document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>location.href=b.dataset.h)</script>
+<script>
+(()=>{
+  const sp=document.createElement("div");sp.id="spbar";document.body.prepend(sp);
+  addEventListener("scroll",()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;sp.style.width=(max>0?h.scrollTop/max*100:0)+"%"},{passive:true});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.opacity="1";e.target.style.transform="none";io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll(".cards article,.stats div,.how,.loc,.box,form").forEach((el,i)=>{
+    if(getComputedStyle(el).opacity!=="0"){
+      el.style.transition="opacity .65s ease "+(i%4)*0.07+"s, transform .65s cubic-bezier(.2,.8,.2,1) "+(i%4)*0.07+"s";
+      const r=el.getBoundingClientRect();
+      if(r.top>innerHeight*0.95){el.style.opacity="0";el.style.transform="translateY(22px)";io.observe(el)}
+    }
+  });
+})();
+</script>
+</body></html>
