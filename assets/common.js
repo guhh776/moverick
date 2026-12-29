@@ -59,7 +59,7 @@
       a.hasAttribute('download') ||
       e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0
     ) return;
-    if (/^(index|fleet-services|about-us|contact-us)\.html([?#].*)?$/.test(href)) {
+    if (/^(\.\.?\/|fleet-services\/|about-us\/|contact\/|\.\.\/(fleet-services|about-us|contact)\/|(index|fleet-services|about-us|contact-us)\.html)([?#].*)?$/.test(href)) {
       const targetUrl = new URL(href, location.href);
       // Same page with only hash change -> scroll normally, no loader
       if (targetUrl.pathname === location.pathname && targetUrl.search === location.search && targetUrl.hash) {
