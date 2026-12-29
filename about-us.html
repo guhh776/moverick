@@ -139,15 +139,19 @@ header.sc{background:#0a0a0a!important;border-bottom:1px solid #ffffff14!importa
 
 
 <script>document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>location.href='contact-us.html')</script><script>document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>location.href=b.dataset.h)</script><script>(()=>{const x=document.getElementById("xr"),r=document.getElementById("ray"),l=document.getElementById("ln");
-let t0,last=null,hold=0,mouse=null,phase=1.5708,dir=1;
+let t0,last=null,hold=0,mouse=null,phase=Math.PI/2,curA=0,curB=100;
 const show=(a,b,line)=>{r.style.clipPath=`inset(${a}% 0 ${100-b}% 0)`;l.style.top=line+"%";l.style.opacity=line>0&&line<100?1:0};
 const at=e=>{const q=x.getBoundingClientRect();mouse=Math.max(0,Math.min(100,(e.clientY-q.top)/q.height*100));const c=Math.max(12,Math.min(88,mouse));phase=Math.asin((c-50)/38);hold=performance.now()+2500};
 x.onpointermove=x.onpointerdown=at;
 if(matchMedia("(prefers-reduced-motion:reduce)").matches){show(0,55,55);x.addEventListener("pointermove",()=>show(mouse-18,mouse+18,mouse));return}
-(function run(t){t0??=t;const dt=last?(t-last)/1000:0;last=t;const s=(t-t0-600)/2800;
-if(t<hold){show(Math.max(0,mouse-18),Math.min(100,mouse+18),mouse)}
-else if(mouse===null&&s<1){const p=Math.max(0,s)*100;show(0,p,p);const c=Math.max(12,Math.min(88,p));phase=Math.asin((c-50)/38)}
-else{phase+=dt*1.6*dir;const p=50+38*Math.sin(phase);show(Math.max(0,p-18),Math.min(100,p+18),p)}
+(function run(t){t0??=t;const dt=Math.min(0.05,last?(t-last)/1000:0);last=t;const s=(t-t0-600)/2400;
+let ta,tb,tl;
+if(t<hold){ta=Math.max(0,mouse-18);tb=Math.min(100,mouse+18);tl=mouse}
+else if(mouse===null&&s<1){const p=Math.max(0,s)*100;ta=0;tb=p;tl=p}
+else{phase+=dt*1.4;const p=50+38*Math.sin(phase);ta=Math.max(0,p-18);tb=Math.min(100,p+18);tl=p}
+const k=1-Math.exp(-dt*7);
+if(mouse===null&&s<1){curA=ta;curB=tb}else{curA+=(ta-curA)*k;curB+=(tb-curB)*k}
+show(curA,curB,(t<hold||(mouse===null&&s<1))?tl:Math.max(0,Math.min(100,(curA+curB)/2)));
 requestAnimationFrame(run)})(performance.now())})()</script>
 <script>
 (()=>{
