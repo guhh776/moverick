@@ -204,8 +204,7 @@ requestAnimationFrame(run)})(performance.now())})()</script>
   const l=document.getElementById("mvl");
   if(!l)return;
   const hide=()=>l.classList.add("hide");
-  if(document.readyState==="complete")setTimeout(hide,120);
-  else{addEventListener("load",()=>setTimeout(hide,120));setTimeout(hide,900)}
+  setTimeout(hide,1500);
   addEventListener("pageshow",e=>{if(e.persisted)hide()});
   document.addEventListener("click",e=>{
     const a=e.target.closest("a[href]");
