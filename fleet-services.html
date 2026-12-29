@@ -84,6 +84,29 @@ nav a.nl:hover,nav a.nl.on{background-size:100% 3px}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 @media(max-width:960px){.hgrid,.sgrid,.qbox{grid-template-columns:1fr}.stats,.tline{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.hero{padding-top:190px}.stats,.tline,.scard ul{grid-template-columns:1fr}.brand{font-size:1.7rem}.brand img{height:46px}}
+
+/* Enhanced animations */
+#spbar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--o);z-index:99;box-shadow:0 0 10px var(--o);transition:width .08s linear}
+.hero::before{animation:gridMove 18s linear infinite}
+@keyframes gridMove{from{background-position:0 0}to{background-position:80px 0}}
+.hero::after{content:"";position:absolute;right:8%;top:18%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,#f16a212e,transparent 68%);filter:blur(30px);pointer-events:none;animation:glowPulse 5s ease-in-out infinite alternate}
+@keyframes glowPulse{from{transform:scale(.9);opacity:.55}to{transform:scale(1.18);opacity:.95}}
+.hcard li i{animation:pulseDot 2.2s ease-in-out infinite}
+.hcard li:nth-child(2) i{animation-delay:.3s}
+.hcard li:nth-child(3) i{animation-delay:.6s}
+.hcard li:nth-child(4) i{animation-delay:.9s}
+@keyframes pulseDot{0%,100%{transform:skewX(-12deg) scale(1);box-shadow:0 0 0 0 #f16a2166}50%{transform:skewX(-12deg) scale(1.25);box-shadow:0 0 0 6px #f16a2100}}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-120%;width:70%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .55s ease}
+.btn:hover::after{left:140%}
+.sgrid .scard:nth-child(2),.stats .stat:nth-child(2),.tline .step:nth-child(2){transition-delay:.08s}
+.sgrid .scard:nth-child(3),.stats .stat:nth-child(3),.tline .step:nth-child(3){transition-delay:.16s}
+.sgrid .scard:nth-child(4),.stats .stat:nth-child(4),.tline .step:nth-child(4){transition-delay:.24s}
+.scard .snum{transition:transform .35s ease,letter-spacing .35s ease}
+.scard:hover .snum{transform:translateX(6px);letter-spacing:.04em}
+.step b{display:inline-block;transition:transform .35s ease}
+.step:hover b{transform:scale(1.14) translateX(3px)}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero::after,.hcard li i,.mq-t{animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -261,6 +284,10 @@ document.getElementById("ftlogo").src=document.querySelector("header img").src;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll("[data-c]").forEach(el=>{const t=+el.dataset.c,s=el.dataset.s||"",st=performance.now();(function tick(n){const p=Math.min(1,(n-st)/900);el.textContent=Math.round(t*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(tick)})(st)});io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 document.getElementById("ff").onsubmit=e=>{e.preventDefault();const t=[...new FormData(e.target)].map(([k,v])=>k+": "+v).join("\n");location.href="mailto:fleet@example.com?subject=Fleet%20Service%20Request&body="+encodeURIComponent(t)};
+
+const sp=document.createElement("div");sp.id="spbar";document.body.prepend(sp);
+addEventListener("scroll",()=>{const h=document.documentElement;sp.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
+document.querySelectorAll(".scard").forEach(c=>{c.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`translateY(-6px) perspective(700px) rotateX(${-y*4}deg) rotateY(${x*4}deg)`});c.addEventListener("mouseleave",()=>{c.style.transform=""})});
 </script>
 </body>
 </html>
