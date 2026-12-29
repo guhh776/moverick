@@ -4,140 +4,289 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fleet Services — Maverick Truck Repair</title>
+<meta name="description" content="Semi Truck Repair, Trailer Repair, Mobile Truck Repair, and DOT and State Inspection for commercial fleets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>html{background:#000}#mvl{position:fixed;inset:0;z-index:9999;background:#0a0a0a;display:grid;place-items:center}</style>
+<link rel="stylesheet" href="assets/common.css">
 <style>
-:root{--n:#111111;--d:#0a0a0a;--o:#f16a21;--w:#fff;--g:#f5f5f5;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--n);color:var(--w);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
-h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;line-height:.92}h1,h2{font-style:italic;font-weight:800}
-header{position:fixed;left:0;right:0;top:0;z-index:9;background:var(--d);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) 4vw 18px;gap:8px;border-bottom:1px solid #ffffff12}
-.brand{display:flex;align-items:center;gap:10px;font:italic 800 2.1rem 'Barlow Condensed';color:#fff;text-decoration:none}.brand img{height:58px}.brand small{font-size:.74rem!important}
-nav{display:flex;overflow-x:auto;max-width:100%}
-nav a.nl{color:#fff;text-decoration:none;font:600 1.15rem/1.2 Inter,Arial,sans-serif;padding:10px 12px;white-space:nowrap;display:inline-flex;align-items:center;background-image:linear-gradient(var(--o),var(--o));background-repeat:no-repeat;background-position:0 100%;background-size:0 3px;transition:background-size .35s}
-nav a.nl:hover,nav a.nl.on{background-size:100% 3px}
-.btn{display:inline-block;background:var(--o);color:var(--d);font-weight:600;padding:16px 28px;text-decoration:none;border:0;cursor:pointer;font-size:1rem;transition:transform .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #f16a2144}
-.btn.line{background:none;color:#fff;border:1px solid #ffffff55}
-.btn.line:hover{border-color:var(--o);color:var(--o);box-shadow:none}
-.eb{color:var(--o);font:600 .8rem Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
-.hero{position:relative;padding:160px 6vw 90px;background:radial-gradient(circle at 80% 35%,#22160f 0%,#0a0a0a 58%,#000 100%);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 79px,#ffffff06 79px 80px);pointer-events:none}
-.hgrid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:5vw;align-items:center;max-width:1320px;margin:0 auto}
-.hero h1{font-size:clamp(3.6rem,8.5vw,7.4rem);line-height:.88}
-.hero h1 span{display:block;overflow:hidden}
-.hero h1 b{display:block;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
-.hero h1 span:nth-child(2) b{animation-delay:.12s;color:var(--o)}
-.hero h1 span:nth-child(3) b{animation-delay:.24s}
-@keyframes up{from{transform:translateY(108%);opacity:0}}
-.hero p{max-width:500px;margin:24px 0 28px;border-left:4px solid var(--o);padding-left:16px;color:#d6d6d6;font-size:1.06rem}
-.hbtns{display:flex;flex-wrap:wrap;gap:12px}
-.hcard{background:#141414;border:1px solid #ffffff1a;border-top:5px solid var(--o);padding:34px 30px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.hcard h3{font-size:2rem;margin-bottom:18px}
-.hcard ul{list-style:none;padding:0;display:grid;gap:14px}
-.hcard li{display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid #ffffff14;font-weight:500;color:#ececec}
-.hcard li:first-child{border-top:0;padding-top:0}
-.hcard li i{width:10px;height:10px;background:var(--o);transform:skewX(-12deg);flex:0 0 10px}
-.mq{background:var(--o);color:var(--d);overflow:hidden;white-space:nowrap;padding:14px 0;border-top:1px solid #0003;border-bottom:1px solid #0003}
-.mq-t{display:inline-block;font:italic 800 1.65rem/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em;animation:mq 26s linear infinite}
-.mq:hover .mq-t{animation-play-state:paused}
-.mq-t span{margin:0 26px}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.sec{padding:84px 6vw}.sec.light{background:var(--g);color:var(--n)}.sec.dark{background:var(--d);color:#fff}
-.wrap{max-width:1320px;margin:0 auto}
-.sec h2{font-size:clamp(2.6rem,5.2vw,4.6rem)}
-.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:42px}
-.scard{position:relative;background:#fff;color:var(--n);padding:36px 32px;border-top:5px solid #111;overflow:hidden;transition:transform .3s,box-shadow .3s}
-.scard::before{content:"";position:absolute;top:-5px;left:0;width:0;height:5px;background:var(--o);transition:width .4s ease}
-.scard:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.12)}
-.scard:hover::before{width:100%}
-.snum{font:italic 800 2.8rem/1 'Barlow Condensed',sans-serif;color:var(--o);margin-bottom:10px}
-.scard h3{font-size:2.1rem;margin-bottom:10px}
-.scard p{color:#333;margin-bottom:16px}
-.scard ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;border-top:1px solid #0001;padding-top:16px}
-.scard li{font-size:.92rem;color:#222;position:relative;padding-left:14px}
-.scard li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--o)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
-.stat{background:#141414;border:1px solid #ffffff1a;border-top:3px solid var(--o);padding:26px 24px}
-.stat b{display:block;font:italic 800 3.2rem/1 'Barlow Condensed',sans-serif;color:var(--o)}
-.stat span{display:block;margin-top:6px;color:#cfcfcf;font-size:.94rem}
-.tline{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:42px;position:relative}
-.step{background:#fff;border-top:4px solid var(--o);padding:28px 24px;transition:transform .3s}
-.step:hover{transform:translateY(-4px)}
-.step b{font:italic 800 2.2rem/1 'Barlow Condensed',sans-serif;color:var(--o)}
-.step h3{font-size:1.7rem;margin:8px 0}
-.step p{color:#333;font-size:.95rem}
-.qbox{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start}
-.qf{background:#141414;border:1px solid #ffffff1a;border-top:5px solid var(--o);padding:34px 30px;display:grid;gap:14px}
-.qf label{display:grid;gap:6px;font-size:.86rem;color:#d0d0d0;font-weight:500}
-.qf input,.qf select,.qf textarea{background:#0a0a0a;border:1px solid #ffffff26;color:#fff;padding:13px 14px;font:inherit;border-radius:0}
-.qf input:focus,.qf select:focus,.qf textarea:focus{outline:2px solid var(--o);border-color:var(--o)}
-.ft{background:#0a0a0a;color:#c9c9c9;padding:56px 6vw 28px;border-top:1px solid #ffffff14}
-.ftg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;max-width:1320px;margin:0 auto}
-.ft h4{color:#fff;font:700 1rem Inter,sans-serif;margin-bottom:12px}
-.ft nav{flex-direction:column;align-items:flex-start;margin-top:0}
-.ft nav a.nl{padding:5px 0;color:#c2c2c2;font-size:.95rem}
-.ft a{color:#c9c9c9;text-decoration:none}
-.ft a:hover{color:var(--o)}
-.soc{display:flex;gap:12px}.soc a{display:grid;place-items:center;width:38px;height:38px;border:1px solid #ffffff2a;color:#fff}.soc svg{width:18px;height:18px}
-.copyr{max-width:1320px;margin:34px auto 0;padding-top:18px;border-top:1px solid #ffffff14;font-size:.88rem;color:#999}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
-@media(max-width:960px){.hgrid,.sgrid,.qbox{grid-template-columns:1fr}.stats,.tline{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.hero{padding-top:190px}.stats,.tline,.scard ul{grid-template-columns:1fr}.brand{font-size:1.7rem}.brand img{height:46px}}
+.hero {
+  position: relative;
+  padding: 160px 6vw 90px;
+  background: radial-gradient(circle at 80% 35%, #22160f 0%, #0a0a0a 58%, #000 100%);
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 79px, rgba(255, 255, 255, .03) 79px 80px);
+  animation: gridMove 18s linear infinite;
+  pointer-events: none;
+  will-change: transform;
+}
+@keyframes gridMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(80px); }
+}
+/* Lightweight GPU radial glow (no heavy blur filter) */
+.hero::after {
+  content: "";
+  position: absolute;
+  right: 4%;
+  top: 10%;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(241, 106, 33, .22) 0%, rgba(241, 106, 33, .06) 40%, transparent 70%);
+  pointer-events: none;
+  animation: glowPulse 5s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+@keyframes glowPulse {
+  from { transform: scale(.92); opacity: .6; }
+  to { transform: scale(1.12); opacity: 1; }
+}
 
-/* Enhanced animations */
-#spbar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--o);z-index:99;box-shadow:0 0 10px var(--o);transition:width .08s linear}
-.hero::before{animation:gridMove 18s linear infinite}
-@keyframes gridMove{from{background-position:0 0}to{background-position:80px 0}}
-.hero::after{content:"";position:absolute;right:8%;top:18%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,#f16a212e,transparent 68%);filter:blur(30px);pointer-events:none;animation:glowPulse 5s ease-in-out infinite alternate}
-@keyframes glowPulse{from{transform:scale(.9);opacity:.55}to{transform:scale(1.18);opacity:.95}}
-.hcard li i{animation:pulseDot 2.2s ease-in-out infinite}
-.hcard li:nth-child(2) i{animation-delay:.3s}
-.hcard li:nth-child(3) i{animation-delay:.6s}
-.hcard li:nth-child(4) i{animation-delay:.9s}
-@keyframes pulseDot{0%,100%{transform:skewX(-12deg) scale(1);box-shadow:0 0 0 0 #f16a2166}50%{transform:skewX(-12deg) scale(1.25);box-shadow:0 0 0 6px #f16a2100}}
-.btn{position:relative;overflow:hidden}
-.btn::after{content:"";position:absolute;top:0;left:-120%;width:70%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .55s ease}
-.btn:hover::after{left:140%}
-.sgrid .scard:nth-child(2),.stats .stat:nth-child(2),.tline .step:nth-child(2){transition-delay:.08s}
-.sgrid .scard:nth-child(3),.stats .stat:nth-child(3),.tline .step:nth-child(3){transition-delay:.16s}
-.sgrid .scard:nth-child(4),.stats .stat:nth-child(4),.tline .step:nth-child(4){transition-delay:.24s}
-.scard .snum{transition:transform .35s ease,letter-spacing .35s ease}
-.scard:hover .snum{transform:translateX(6px);letter-spacing:.04em}
-.step b{display:inline-block;transition:transform .35s ease}
-.step:hover b{transform:scale(1.14) translateX(3px)}
-@media(prefers-reduced-motion:reduce){.hero::before,.hero::after,.hcard li i,.mq-t{animation:none!important}.rv{opacity:1;transform:none}}
+.hgrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 5vw;
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.hero h1 { font-size: clamp(3.6rem, 8.5vw, 7.4rem); line-height: .88; }
+.hero h1 .d1 > b { color: var(--o); }
+.hero p {
+  max-width: 500px;
+  margin: 24px 0 28px;
+  border-left: 4px solid var(--o);
+  padding-left: 16px;
+  color: #d6d6d6;
+  font-size: 1.06rem;
+}
+.hbtns { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* Transparent header at top, solid black on scroll */
-header{background:transparent!important;border-bottom-color:transparent!important;transition:background .35s ease,border-color .35s ease}
-header.sc{background:#0a0a0a!important;border-bottom:1px solid #ffffff14!important}
+.hcard {
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-top: 5px solid var(--o);
+  padding: 34px 30px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+}
+.hcard h3 { font-size: 2rem; margin-bottom: 18px; }
+.hcard ul { list-style: none; padding: 0; display: grid; gap: 14px; }
+.hcard li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  font-weight: 500;
+  color: #ececec;
+}
+.hcard li:first-child { border-top: 0; padding-top: 0; }
+.hcard li i {
+  width: 10px;
+  height: 10px;
+  background: var(--o);
+  transform: skewX(-12deg);
+  flex: 0 0 10px;
+  animation: pulseDot 2.2s ease-in-out infinite;
+}
+.hcard li:nth-child(2) i { animation-delay: .3s; }
+.hcard li:nth-child(3) i { animation-delay: .6s; }
+.hcard li:nth-child(4) i { animation-delay: .9s; }
+@keyframes pulseDot {
+  0%, 100% { transform: skewX(-12deg) scale(1); opacity: 1; }
+  50% { transform: skewX(-12deg) scale(1.28); opacity: .7; }
+}
 
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:vtOut .18s ease both}
-::view-transition-new(root){animation:vtIn .22s ease both}
-@keyframes vtOut{to{opacity:0}}
-@keyframes vtIn{from{opacity:0}}
+.mq {
+  background: var(--o);
+  color: var(--d);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 14px 0;
+  border-top: 1px solid rgba(0, 0, 0, .2);
+  border-bottom: 1px solid rgba(0, 0, 0, .2);
+}
+.mq-t {
+  display: inline-block;
+  font: italic 800 1.65rem / 1 'Barlow Condensed', Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  animation: mqFleet 26s linear infinite;
+}
+.mq:hover .mq-t { animation-play-state: paused; }
+.mq-t span { margin: 0 26px; }
+@keyframes mqFleet {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
 
-#mvl{position:fixed;inset:0;z-index:9999;background:#0a0a0a;display:grid;place-items:center;transition:opacity .32s ease,visibility .32s ease}
-#mvl.hide{opacity:0;visibility:hidden;pointer-events:none}
-#mvl .mvl-b{text-align:center}
-#mvl .mvl-t{font:italic 800 2.6rem/1 'Barlow Condensed',Impact,sans-serif;letter-spacing:.04em;color:#fff;text-transform:uppercase}
-#mvl .mvl-t span{display:block;color:#f16a21;font:600 .68rem/1.8 Inter,Arial,sans-serif;letter-spacing:.28em;font-style:normal}
-#mvl .mvl-bar{width:140px;height:3px;background:#ffffff1f;margin:16px auto 0;overflow:hidden;position:relative}
-#mvl .mvl-bar i{position:absolute;inset:0 auto 0 -60%;width:60%;background:#f16a21;animation:mvlRun .85s ease-in-out infinite}
-@keyframes mvlRun{to{left:100%}}
+.sec { padding: 84px 6vw; }
+.sec.dark { background: var(--d); color: #fff; }
+.wrap { max-width: 1320px; margin: 0 auto; }
+
+.sgrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 42px;
+}
+.scard {
+  position: relative;
+  background: #fff;
+  color: var(--n);
+  padding: 36px 32px;
+  border-top: 5px solid #111;
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.scard::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 0;
+  height: 5px;
+  background: var(--o);
+  transition: width .4s ease;
+}
+.scard:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(0, 0, 0, .12); }
+.scard:hover::before { width: 100%; }
+.snum {
+  font: italic 800 2.8rem / 1 'Barlow Condensed', Impact, sans-serif;
+  color: var(--o);
+  margin-bottom: 10px;
+  transition: transform .3s ease;
+}
+.scard:hover .snum { transform: translateX(6px); }
+.scard h3 { font-size: 2.1rem; margin-bottom: 10px; }
+.scard p { color: #333; margin-bottom: 16px; }
+.scard ul {
+  list-style: none;
+  padding: 16px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 18px;
+  border-top: 1px solid rgba(0, 0, 0, .08);
+}
+.scard li {
+  font-size: .92rem;
+  color: #222;
+  position: relative;
+  padding-left: 14px;
+}
+.scard li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: 6px;
+  height: 6px;
+  background: var(--o);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 36px;
+}
+.stat {
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-top: 3px solid var(--o);
+  padding: 26px 24px;
+  transition: transform .3s ease;
+}
+.stat:hover { transform: translateY(-4px); }
+.stat b {
+  display: block;
+  font: italic 800 3.2rem / 1 'Barlow Condensed', Impact, sans-serif;
+  color: var(--o);
+}
+.stat span { display: block; margin-top: 6px; color: #cfcfcf; font-size: .94rem; }
+
+.tline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 42px;
+}
+.step {
+  background: #fff;
+  border-top: 4px solid var(--o);
+  padding: 28px 24px;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.step:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0, 0, 0, .08); }
+.step b {
+  display: inline-block;
+  font: italic 800 2.2rem / 1 'Barlow Condensed', Impact, sans-serif;
+  color: var(--o);
+  transition: transform .3s ease;
+}
+.step:hover b { transform: translateX(4px) scale(1.1); }
+.step h3 { font-size: 1.7rem; margin: 8px 0; }
+.step p { color: #333; font-size: .95rem; }
+
+.sgrid .scard:nth-child(2), .stats .stat:nth-child(2), .tline .step:nth-child(2) { transition-delay: .08s; }
+.sgrid .scard:nth-child(3), .stats .stat:nth-child(3), .tline .step:nth-child(3) { transition-delay: .16s; }
+.sgrid .scard:nth-child(4), .stats .stat:nth-child(4), .tline .step:nth-child(4) { transition-delay: .24s; }
+
+.qbox { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: start; }
+.qf {
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-top: 5px solid var(--o);
+  padding: 34px 30px;
+  display: grid;
+  gap: 14px;
+}
+.qf label { display: grid; gap: 6px; font-size: .86rem; color: #d0d0d0; font-weight: 500; }
+.qf input, .qf select, .qf textarea {
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, .18);
+  color: #fff;
+  padding: 13px 14px;
+  font: inherit;
+  border-radius: 0;
+}
+.qf input:focus, .qf select:focus, .qf textarea:focus {
+  outline: 2px solid var(--o);
+  border-color: var(--o);
+}
+
+@media (max-width: 960px) {
+  .hgrid, .sgrid, .qbox { grid-template-columns: 1fr; }
+  .stats, .tline { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .hero { padding-top: 160px; }
+  .stats, .tline, .scard ul { grid-template-columns: 1fr; }
+}
 </style>
-
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 </head>
 <body>
+<div id="spbar" aria-hidden="true"></div>
 <div id="mvl"><div class="mvl-b"><div class="mvl-t">Maverick<span>Truck Repair</span></div><div class="mvl-bar"><i></i></div></div></div>
+
 <header>
-  <div class="brand"><img src="data:image/webp;base64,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" alt=""><span style="display:block;line-height:1">MAVERICK<small style="display:block;color:var(--o);font:600 .62rem/1.4 Inter,Arial,sans-serif;letter-spacing:.22em">TRUCK REPAIR</small></span></div>
-  <nav>
+  <a class="brand" href="index.html">
+    <img src="assets/logo.webp" alt="Maverick Truck Repair logo">
+    <span class="bt">MAVERICK<small>TRUCK REPAIR</small></span>
+  </a>
+  <nav aria-label="Main menu">
     <a class="nl" href="index.html">Home</a>
     <a class="nl on" href="fleet-services.html">Fleet Services</a>
-    <a class="nl" href="about-us.html?v=3">About Us</a>
+    <a class="nl" href="about-us.html">About Us</a>
     <a class="nl" href="contact-us.html">Contact Us</a>
   </nav>
 </header>
@@ -147,7 +296,11 @@ header.sc{background:#0a0a0a!important;border-bottom:1px solid #ffffff14!importa
     <div class="hgrid">
       <div>
         <div class="eb">Commercial Fleet Care</div>
-        <h1><span><b>Keep Your</b></span><span><b>Fleet</b></span><span><b>Moving</b></span></h1>
+        <h1>
+          <span class="up-line"><b>Keep Your</b></span>
+          <span class="up-line d1"><b>Fleet</b></span>
+          <span class="up-line d2"><b>Moving</b></span>
+        </h1>
         <p>Priority heavy-duty repair, trailer work, mobile service, and DOT inspections — built to cut downtime and keep every unit on the road.</p>
         <div class="hbtns">
           <a class="btn" href="#quote">Request fleet quote</a>
@@ -238,10 +391,10 @@ header.sc{background:#0a0a0a!important;border-bottom:1px solid #ffffff14!importa
       <div class="eb">Why fleets choose us</div>
       <h2 class="rv">Built for uptime</h2>
       <div class="stats">
-        <div class="stat rv"><b data-c="100" data-s="%">0%</b><span>Upfront estimate before work begins</span></div>
-        <div class="stat rv"><b data-c="6" data-s=" days">0</b><span>Open Monday to Saturday, 7 am – 7 pm</span></div>
-        <div class="stat rv"><b data-c="4" data-s="">0</b><span>Core services under one roof</span></div>
-        <div class="stat rv"><b data-c="1" data-s="">0</b><span>Single service history for every unit</span></div>
+        <div class="stat rv"><b data-count="100" data-suffix="%">0%</b><span>Upfront estimate before work begins</span></div>
+        <div class="stat rv"><b data-count="6" data-suffix=" days">0</b><span>Open Monday to Saturday, 7 am – 7 pm</span></div>
+        <div class="stat rv"><b data-count="4" data-suffix="">0</b><span>Core services under one roof</span></div>
+        <div class="stat rv"><b data-count="1" data-suffix="">0</b><span>Single service history for every unit</span></div>
       </div>
     </div>
   </section>
@@ -286,57 +439,52 @@ header.sc{background:#0a0a0a!important;border-bottom:1px solid #ffffff14!importa
   </section>
 </main>
 
-<div class="ft">
-  <div class="ftg">
-    <div><div class="brand" style="font-size:1.7rem"><img id="ftlogo" alt="" style="height:46px"><span style="display:block;line-height:1">MAVERICK<small style="display:block;color:var(--o);font:600 .62rem/1.4 Inter,Arial,sans-serif;letter-spacing:.22em">TRUCK REPAIR</small></span></div><p style="margin-top:12px">Heavy-duty truck repair and fleet service. Diagnostics, repairs and preventive maintenance that keep you moving.</p></div>
-    <div><h4>Quick links</h4><nav aria-label="Footer menu"><a class="nl" href="index.html">Home</a><a class="nl on" href="fleet-services.html">Fleet Services</a><a class="nl" href="about-us.html?v=3">About Us</a><a class="nl" href="contact-us.html">Contact Us</a></nav></div>
-    <div><h4>Contact</h4><p><a href="tel:+15550142780">(555) 014-2780</a><br><a href="mailto:service@example.com">service@example.com</a><br>123 Sample Road, Your City<br>Mon to Sat, 7 am to 7 pm</p></div>
-    <div><h4>Follow us</h4><div class="soc">
-      <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 8h3V4h-3c-3 0-4 2-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.500z"/></svg></a>
-      <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.5"/></svg></a>
-      <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M4 5h16a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7a2 2 0 012-2zm6 4v6l5-3z"/></svg></a>
-    </div></div>
+<footer class="ft">
+  <div class="ftg no-map">
+    <div>
+      <a class="brand" href="index.html">
+        <img src="assets/logo.webp" alt="">
+        <span class="bt">MAVERICK<small>TRUCK REPAIR</small></span>
+      </a>
+      <p>Heavy-duty truck repair and fleet service. Diagnostics, repairs and preventive maintenance that keep you moving.</p>
+    </div>
+    <div>
+      <h4>Quick links</h4>
+      <nav aria-label="Footer menu">
+        <a class="nl" href="index.html">Home</a>
+        <a class="nl on" href="fleet-services.html">Fleet Services</a>
+        <a class="nl" href="about-us.html">About Us</a>
+        <a class="nl" href="contact-us.html">Contact Us</a>
+      </nav>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p><a href="tel:+15550142780">(555) 014-2780</a><br><a href="mailto:service@example.com">service@example.com</a><br>123 Sample Road, Your City<br>Mon to Sat, 7 am to 7 pm</p>
+    </div>
+    <div>
+      <h4>Follow us</h4>
+      <div class="soc">
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 8h3V4h-3c-3 0-4 2-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5z"/></svg></a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.5"/></svg></a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M4 5h16a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7a2 2 0 012-2zm6 4v6l5-3z"/></svg></a>
+      </div>
+    </div>
   </div>
   <div class="copyr">© <span id="yr">2026</span> Maverick Truck Repair. All rights reserved</div>
-</div>
+</footer>
 
+<script src="assets/common.js" defer></script>
 <script>
-document.getElementById("yr").textContent=new Date().getFullYear();
-document.getElementById("ftlogo").src=document.querySelector("header img").src;
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll("[data-c]").forEach(el=>{const t=+el.dataset.c,s=el.dataset.s||"",st=performance.now();(function tick(n){const p=Math.min(1,(n-st)/900);el.textContent=Math.round(t*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(tick)})(st)});io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll(".rv").forEach(el=>io.observe(el));
-document.getElementById("ff").onsubmit=e=>{e.preventDefault();const t=[...new FormData(e.target)].map(([k,v])=>k+": "+v).join("\n");location.href="mailto:fleet@example.com?subject=Fleet%20Service%20Request&body="+encodeURIComponent(t)};
-
-const sp=document.createElement("div");sp.id="spbar";document.body.prepend(sp);
-addEventListener("scroll",()=>{const h=document.documentElement;sp.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
-document.querySelectorAll(".scard").forEach(c=>{c.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`translateY(-6px) perspective(700px) rotateX(${-y*4}deg) rotateY(${x*4}deg)`});c.addEventListener("mouseleave",()=>{c.style.transform=""})});
-</script>
-
-<script>
-(()=>{
-  const h=document.querySelector("header");
-  if(!h)return;
-  const f=()=>h.classList.toggle("sc",scrollY>30);
-  f();addEventListener("scroll",f,{passive:true});
-})();
-</script>
-<script>
-(()=>{
-  const l=document.getElementById("mvl");
-  if(!l)return;
-  const hide=()=>l.classList.add("hide");
-  setTimeout(hide,1500);
-  addEventListener("pageshow",e=>{if(e.persisted)hide()});
-  document.addEventListener("click",e=>{
-    const a=e.target.closest("a[href]");
-    if(!a)return;
-    const h=a.getAttribute("href");
-    if(h&&/^(index|about-us|fleet-services|contact-us)\.html/.test(h)&&!a.target&&!e.metaKey&&!e.ctrlKey){
+(() => {
+  'use strict';
+  const form = document.getElementById('ff');
+  if (form) {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      l.classList.remove("hide");
-      setTimeout(()=>location.href=h,180);
-    }
-  });
+      const body = [...new FormData(form)].map(([k, v]) => `${k}: ${v}`).join('\n');
+      location.href = 'mailto:fleet@example.com?subject=Fleet%20Service%20Request&body=' + encodeURIComponent(body);
+    });
+  }
 })();
 </script>
 </body>
