@@ -120,6 +120,10 @@ let t;$$('nav button').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))r
 .cards article:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(0,0,0,.12)}
 .stats div:hover{transform:translateY(-4px)}
 @media(prefers-reduced-motion:reduce){#spbar{display:none}}
+
+/* Transparent header at top, solid black on scroll */
+header{background:transparent!important;border-bottom-color:transparent!important;transition:background .35s ease,border-color .35s ease}
+header.sc{background:#0a0a0a!important;border-bottom:1px solid #ffffff14!important}
 </style>
 
 
@@ -148,6 +152,15 @@ requestAnimationFrame(run)})(performance.now())})()</script>
       if(r.top>innerHeight*0.95){el.style.opacity="0";el.style.transform="translateY(22px)";io.observe(el)}
     }
   });
+})();
+</script>
+
+<script>
+(()=>{
+  const h=document.querySelector("header");
+  if(!h)return;
+  const f=()=>h.classList.toggle("sc",scrollY>30);
+  f();addEventListener("scroll",f,{passive:true});
 })();
 </script>
 </body></html>

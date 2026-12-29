@@ -107,6 +107,10 @@ nav a.nl:hover,nav a.nl.on{background-size:100% 3px}
 .step b{display:inline-block;transition:transform .35s ease}
 .step:hover b{transform:scale(1.14) translateX(3px)}
 @media(prefers-reduced-motion:reduce){.hero::before,.hero::after,.hcard li i,.mq-t{animation:none!important}.rv{opacity:1;transform:none}}
+
+/* Transparent header at top, solid black on scroll */
+header{background:transparent!important;border-bottom-color:transparent!important;transition:background .35s ease,border-color .35s ease}
+header.sc{background:#0a0a0a!important;border-bottom:1px solid #ffffff14!important}
 </style>
 </head>
 <body>
@@ -288,6 +292,15 @@ document.getElementById("ff").onsubmit=e=>{e.preventDefault();const t=[...new Fo
 const sp=document.createElement("div");sp.id="spbar";document.body.prepend(sp);
 addEventListener("scroll",()=>{const h=document.documentElement;sp.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
 document.querySelectorAll(".scard").forEach(c=>{c.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`translateY(-6px) perspective(700px) rotateX(${-y*4}deg) rotateY(${x*4}deg)`});c.addEventListener("mouseleave",()=>{c.style.transform=""})});
+</script>
+
+<script>
+(()=>{
+  const h=document.querySelector("header");
+  if(!h)return;
+  const f=()=>h.classList.toggle("sc",scrollY>30);
+  f();addEventListener("scroll",f,{passive:true});
+})();
 </script>
 </body>
 </html>
